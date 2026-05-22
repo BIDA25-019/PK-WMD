@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Time World</title>
+  <link rel="icon" type="images/png" href="pictures/logo.png">
+   <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { font-family: Arial, sans-serif; background:#f4f4f4; margin:0; padding:20px; }
+    .shop { display:flex; flex-wrap:wrap; gap:20px; }
+    .product { background:#fff; padding:15px; border-radius:8px; width:200px; text-align:center; box-shadow:0 2px 5px rgba(0,0,0,0.1); }
+    .product img { width:100%; height:auto; }
+    .cart { margin-top:30px; background:#fff; padding:20px; border-radius:8px; box-shadow:0 2px 5px rgba(0,0,0,0.1); }
+    .cart-item { display:flex; justify-content:space-between; margin:10px 0; }
+    button { background:#000; color:#fff; border:none; padding:8px 12px; border-radius:5px; cursor:pointer; }
+    button:hover { background:#444; }
+    #checkout { background:#0077cc; margin-top:15px; }
+    footer {
+      background: #000;
+      color: #fff;
+      padding: 20px 0;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+<!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#">Time World</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="Shop.html">Shop</a></li>
+          <li class="nav-item"><a class="nav-link" href="aboutus.html">About</a></li>
+           <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li> 
+          <li class="nav-item"><a class="nav-link" href="frequentaskedquestions.html">FAQs</a></li>
+        </ul>
+    </div>
+  </nav>
+<!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <h1 class="display-4 fw-bold">Discover Timeless Elegance</h1>
+      <p class="lead">Premium men's watches crafted for style and precision.</p>
+    </div>
+  </section>
+<img src="pictures/logo.png" alt="pictures logo">
+
+  <div class="shop" id="shop">
+    <div class="product" data-name="Rolex">
+      <img src="pictures/six.png" alt="six">
+      <h3>Rolex</h3>
+      <p>P12,000</p>
+      <button onclick="addToCart('six', 12000)">Add to Cart</button>
+    </div>
+    <div class="product" data-name="Casio">
+      <img src="pictures/third.png" alt="third">
+      <h3>Casio</h3>
+      <p>P1,500</p>
+      <button onclick="addToCart('third', 1500)">Add to Cart</button>
+    </div>
+    <div class="product" data-name="Omega">
+      <img src="pictures/second watch.png" alt="second watch">
+      <h3>Omega</h3>
+      <p>P8,500</p>
+      <button onclick="addToCart('second watch', 8500)">Add to Cart</button>
+    </div>
+  </div>
+  <div class="product" data-name="Casio">
+      <img src="pictures/five.png" alt="five">
+      <h3>casio</h3>
+      <p>P4,500</p>
+      <button onclick="addToCart('five', 4500)">Add to Cart</button>
+    </div>
+  </div>
+<div class="product" data-name="Sport chrono">
+      <img src="pictures/first watch.png" alt="first watch">
+      <h3>Sport chrono</h3>
+      <p>1,800</p>
+      <button onclick="addToCart('Sport chrono', 1800)">Add to Cart</button>
+    </div>
+  </div>
+  <div class="product" data-name="Classic Black">
+      <img src="pictures/fourth watch.png" alt="fourth watch">
+      <h3>Classic Black</h3>
+      <p>1,200</p>
+      <button onclick="addToCart('Classic Black', 1200)">Add to Cart</button>
+    </div>
+    <div class="product" data-name="Silver Elegance">
+      <img src="pictures/seven.png" alt="seven">
+      <h3>Silver Elegance</h3>
+      <p>1,500</p>
+      <button onclick="addToCart('Silver Elegance', 1500)">Add to Cart</button>
+    </div>
+    <div class="product" data-name="Sun blue">
+      <img src="third watch.png" alt="third watch">
+      <h3>Sun blue</h3>
+      <p>1,900</p>
+      <button onclick="addToCart('Sun blue', 1900)">Add to Cart</button>
+    </div>
+    <div class="product" data-name="Royal blue">
+      <img src="pictures/third.png" alt="third">
+      <h3>Royal blue</h3>
+      <p>2000</p>
+      <button onclick="addToCart('Royal blue', 2000)">Add to Cart</button>
+    </div>
+  <div class="cart">
+    <h2>🛒 Cart</h2>
+    <div id="cart-items"></div>
+    <h3>Total: P<span id="total">0</span></h3>
+    <button id="checkout" onclick="checkout()">Proceed to Payment</button>
+  </div>
+
+<script>
+  let cart = [];
+  
+  function addToCart(name, price) {
+    cart.push({name, price});
+    renderCart();
+  }
+
+  function removeFromCart(index) {
+    cart.splice(index, 1);
+    renderCart();
+  }
+
+  function renderCart() {
+    let cartItems = document.getElementById("cart-items");
+    cartItems.innerHTML = "";
+    let total = 0;
+    cart.forEach((item, index) => {
+      total += item.price;
+      cartItems.innerHTML += `
+        <div class="cart-item">
+          ${item.name} - P${item.price}
+          <button onclick="removeFromCart(${index})">Remove</button>
+        </div>
+      `;
+    });
+    document.getElementById("total").innerText = total;
+  }
+
+  function filterProducts() {
+    let search = document.getElementById("search").value.toLowerCase();
+    let products = document.querySelectorAll(".product");
+    products.forEach(product => {
+      let name = product.getAttribute("data-name").toLowerCase();
+      product.style.display = name.includes(search) ? "block" : "none";
+    });
+  }
+
+  function checkout() {
+    alert("Redirecting to payment page...");
+    window.location.href = "payment.html"; // link to your payment page
+  }
+</script>
+ <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Time World. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
